@@ -1,0 +1,66 @@
+"""
+Основная информация о клиенте
+"""
+type Client {
+  id: ID!
+  name: String!
+  age: Int
+  documents: [Document!]!
+  relatives: [Relative!]!
+}
+
+"""
+Базовая информация о клиенте (без связанных данных)
+"""
+type ClientBasicInfo {
+  id: ID!
+  name: String!
+  age: Int
+}
+
+"""
+Документ клиента
+"""
+type Document {
+  id: ID!
+  type: String!
+  number: String!
+  issueDate: String
+  expiryDate: String
+}
+
+"""
+Родственник клиента
+"""
+type Relative {
+  id: ID!
+  relationType: String!
+  name: String!
+  age: Int
+}
+
+"""
+Корневой тип для всех запросов
+"""
+type Query {
+
+  """
+  Получить полную информацию о клиенте со всеми связанными данными
+  """
+  client(id: ID!): Client
+  
+  """
+  Получить только базовую информацию о клиенте (без документов и родственников)
+  """
+  clientBasicInfo(id: ID!): ClientBasicInfo
+  
+  """
+  Получить список документов конкретного клиента
+  """
+  clientDocuments(id: ID!): [Document!]!
+  
+  """
+  Получить список родственников конкретного клиента
+  """
+  clientRelatives(id: ID!): [Relative!]!
+}
